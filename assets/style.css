@@ -1,0 +1,223 @@
+/* Hospital Demo Theme (Streamlit)
+   Keep all styling in this single file for easy tweaking. */
+
+:root {
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-2: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.70);
+  --muted-2: rgba(255, 255, 255, 0.55);
+  --primary: #3b82f6;
+  --primary-2: #2563eb;
+  --good: #22c55e;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Page background */
+.stApp {
+  color: var(--text);
+  background:
+    radial-gradient(1000px 600px at 15% 10%, rgba(59, 130, 246, 0.25), rgba(59, 130, 246, 0) 60%),
+    radial-gradient(900px 600px at 90% 0%, rgba(34, 197, 94, 0.18), rgba(34, 197, 94, 0) 55%),
+    linear-gradient(180deg, #060b16 0%, var(--bg) 55%, #070f1c 100%);
+}
+
+/* Max width + spacing */
+section.main > div.block-container {
+  /* leave space for fixed top navbar */
+  padding-top: 5.4rem;
+  padding-bottom: 2.2rem;
+  max-width: 1180px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+}
+
+[data-testid="stCaptionContainer"] {
+  color: var(--muted);
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+[data-testid="stSidebar"] * {
+  color: var(--text);
+}
+
+/* Hide sidebar (we use a top navbar instead) */
+[data-testid="stSidebar"] {
+  display: none;
+}
+
+/* Reduce the left gap Streamlit keeps for sidebar */
+[data-testid="stAppViewContainer"] .main {
+  margin-left: 0rem;
+}
+
+/* Hide the sidebar toggle/expand controls (Streamlit 1.57.0 + variants) */
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarExpandButton"],
+button[title="Open sidebar"],
+button[title="Close sidebar"],
+button[aria-label="Open sidebar"],
+button[aria-label="Close sidebar"] {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Top navbar */
+.topnav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 0.65rem 0.65rem;
+  margin: 0;
+  border-radius: 0;
+  background: rgba(7, 15, 28, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+}
+
+/* Keep navbar content aligned with main container width */
+.topnav-wrap > div {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Navbar buttons */
+button:disabled[kind],
+.stButton > button:disabled,
+.stButton > button:disabled:hover {
+  opacity: 0.75 !important;
+  cursor: default !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Cards / containers (many Streamlit blocks use .stVerticalBlock) */
+div.stVerticalBlock:has(> div[data-testid="stForm"]) {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.1rem 0.9rem;
+  box-shadow: var(--shadow);
+}
+
+/* Tabs */
+[data-testid="stTabs"] {
+  background: transparent;
+}
+[data-testid="stTabs"] button {
+  border-radius: 999px !important;
+}
+
+/* Inputs */
+input, textarea {
+  color: var(--text) !important;
+}
+
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"] > div,
+[data-baseweb="select"] > div {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+}
+
+/* Focus ring */
+[data-baseweb="input"] > div:focus-within,
+[data-baseweb="textarea"] > div:focus-within,
+[data-baseweb="select"] > div:focus-within {
+  border-color: rgba(59, 130, 246, 0.75) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-2) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 0.55rem 1rem !important;
+  color: white !important;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+.stFormSubmitButton > button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.stButton > button:active,
+.stDownloadButton > button:active,
+.stFormSubmitButton > button:active {
+  transform: translateY(0px);
+}
+
+/* Secondary buttons (Streamlit uses aria-label sometimes; keep neutral fallback) */
+.stButton > button[kind="secondary"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: none !important;
+}
+
+/* Dataframe */
+[data-testid="stDataFrame"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* Metrics */
+[data-testid="stMetric"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 0.9rem 0.8rem;
+  box-shadow: var(--shadow);
+}
+[data-testid="stMetricLabel"] {
+  color: var(--muted) !important;
+}
+[data-testid="stMetricValue"] {
+  letter-spacing: -0.02em;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: var(--shadow);
+}
+
+/* Divider */
+hr {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* Plotly chart container */
+[data-testid="stPlotlyChart"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.6rem 0.2rem;
+  box-shadow: var(--shadow);
+}
+
